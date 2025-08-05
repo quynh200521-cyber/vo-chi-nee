@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Dạ vợ đây chị ơi</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #111;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      font-family: 'Segoe UI', 'Arial', sans-serif;
+      position: relative;
+      transition: background 1s;
+    }
+    .effect-bg, .effect-bg2 {
+      position: fixed;
+      width: 100vw;
+      height: 100vh;
+      top: 0; left: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .star {
+      position: absolute;
+      background: #fff;
+      border-radius: 50%;
+      opacity: 0.8;
+      animation: twinkle 2.2s infinite;
+      box-shadow: 0 0 8px 2px #fff8, 0 0 16px 4px #fff2;
+      filter: blur(0.5px);
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.8; }
+      50% { opacity: 0.2; }
+    }
+    .shooting-star {
+      position: absolute;
+      width: 90px;
+      height: 2.5px;
+      background: linear-gradient(90deg, #fff 60%, transparent 100%);
+      border-radius: 2px;
+      opacity: 0.85;
+      z-index: 1;
+      pointer-events: none;
+      animation: shooting 1.3s cubic-bezier(.7,.01,.3,1) forwards;
+      box-shadow: 0 0 18px 4px #fff8;
+      filter: blur(0.5px) brightness(1.2);
+    }
+    @keyframes shooting {
+      0% {
+        opacity: 0;
+        transform: translateY(0) translateX(0) scaleX(0.2) rotate(-18deg);
+      }
+      10% {
+        opacity: 1;
+      }
+      80% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-120px) translateX(300px) scaleX(1) rotate(-18deg);
+      }
+    }
+    .main-content, .page2-content {
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      width: 100vw;
+      position: fixed;
+      top: 0; left: 0;
+      background: transparent;
+      transition: opacity 0.7s;
+    }
+    .main-content {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .main-content.hide {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .main-text {
+      color: #fff;
+      font-size: 2.5rem;
+      font-weight: bold;
+      text-shadow: 0 0 24px #fff, 0 0 32px #fff, 0 0 8px #fff;
+      letter-spacing: 2px;
+      user-select: none;
+      text-align: center;
+      margin-bottom: 38px;
+      animation: fadeIn 1.5s;
+    }
+    .moon-btn {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #fffbe6 70%, #e0e0e0 100%);
+      box-shadow: 0 0 60px 10px #fff8, 0 0 0 8px #fff2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.5rem;
+      cursor: pointer;
+      border: none;
+      outline: none;
+      margin-bottom: 18px;
+      transition: box-shadow 0.2s, transform 0.2s;
+      animation: moonPulse 2.2s infinite alternate;
+      user-select: none;
+    }
+    .moon-btn:hover {
+      box-shadow: 0 0 90px 20px #fff, 0 0 0 12px #fff2;
+      transform: scale(1.06);
+    }
+    @keyframes moonPulse {
+      0% { box-shadow: 0 0 60px 10px #fff8, 0 0 0 8px #fff2; }
+      100% { box-shadow: 0 0 120px 20px #fff, 0 0 0 16px #fff2; }
+    }
+    .moon-label {
+      color: #fff;
+      font-size: 1.1rem;
+      margin-top: 8px;
+      text-align: center;
+      opacity: 0.85;
+      letter-spacing: 1px;
+      text-shadow: 0 0 12px #fff, 0 0 18px #fff;
+      user-select: none;
+      animation: fadeIn 2s;
+    }
+    /* Trang 2 */
+    .page2-content {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.7s;
+      background: transparent;
+    }
+    .page2-content.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .page2-text {
+      color: #fff;
+      font-size: 2rem;
+      font-weight: bold;
+      margin-bottom: 32px;
+      text-align: center;
+      letter-spacing: 1.5px;
+      text-shadow: 0 0 18px #fff, 0 0 32px #fff;
+      animation: fadeIn 1.5s;
+      user-select: none;
+    }
+    .hearts-bg {
+      position: fixed;
+      left: 0; top: 0;
+      width: 100vw; height: 100vh;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+    .heart {
+      position: absolute;
+      font-size: 1.5rem;
+      opacity: 0.85;
+      color: #ff2d55;
+      animation: heartUp 2.8s linear forwards;
+      filter: drop-shadow(0 0 8px #ff2d55aa);
+      user-select: none;
+    }
+    @keyframes heartUp {
+      0% {
+        transform: translateY(0) scale(1) rotate(-10deg);
+        opacity: 0.7;
+      }
+      60% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-80vh) scale(1.3) rotate(10deg);
+        opacity: 0;
+      }
+    }
+    .page2-note {
+      color: #fff;
+      font-size: 1.1rem;
+      margin-top: 18px;
+      text-align: center;
+      opacity: 0.8;
+      font-style: italic;
+      user-select: none;
+      animation: fadeIn 2s;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px);}
+      to { opacity: 1; transform: translateY(0);}
+    }
+    @media (max-width: 600px) {
+      .main-text { font-size: 1.2rem; }
+      .moon-btn { width: 70px; height: 70px; font-size: 2rem;}
+      .moon-label { font-size: 0.9rem;}
+      .page2-text { font-size: 1.1rem; }
+      .heart { font-size: 1.1rem; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Trang 1 -->
+  <div class="effect-bg" id="effectBg"></div>
+  <div class="main-content" id="mainContent">
+    <div class="main-text">Dạ vợ đây chị ơi</div>
+    <button class="moon-btn" id="moonBtn" title="Nhấn vào mặt trăng để xem tiếp!">🌙</button>
+    <div class="moon-label">Nhấn vào mặt trăng nhóo </div>
+  </div>
+  <!-- Trang 2 -->
+  <div class="effect-bg2" id="effectBg2"></div>
+  <div class="page2-content" id="page2Content">
+    <div class="hearts-bg" id="heartsBg2"></div>
+    <div class="page2-text">Vợ chị vẫn đang làm ạaa</div>
+    <div class="page2-note"> tội vợ chị ghê hong :3 huhu !</div>
+  </div>
+  <script>
+    // Trang 1: Sao lấp lánh & sao băng
+    const starsContainer = document.getElementById('effectBg');
+    for (let i = 0; i < 120; i++) {
+      const star = document.createElement('div');
+      star.className = 'star';
+      const size = Math.random() * 2.5 + 1;
+      star.style.top = Math.random() * 100 + 'vh';
+      star.style.left = Math.random() * 100 + 'vw';
+      star.style.opacity = Math.random() * 0.7 + 0.3;
+      star.style.width = star.style.height = size + 'px';
+      star.style.animationDelay = (Math.random() * 2) + 's';
+      starsContainer.appendChild(star);
+    }
+    function createShootingStar1() {
+      const shootingStar = document.createElement('div');
+      shootingStar.className = 'shooting-star';
+      shootingStar.style.top = Math.random() * 70 + 5 + 'vh';
+      shootingStar.style.left = Math.random() * 90 + 'vw';
+      shootingStar.style.transform = `rotate(${-16 - Math.random()*8}deg)`;
+      shootingStar.style.opacity = Math.random() * 0.4 + 0.7;
+      document.body.appendChild(shootingStar);
+      setTimeout(() => shootingStar.remove(), 1300);
+    }
+    // Nhiều sao băng lung linh
+    let shooting1 = setInterval(() => {
+      for (let i = 0; i < Math.floor(Math.random()*3)+1; i++) {
+        if (Math.random() > 0.15) createShootingStar1();
+      }
+    }, 350);
+
+    // Chuyển trang khi nhấn vào mặt trăng
+    document.getElementById('moonBtn').onclick = function() {
+      document.getElementById('mainContent').classList.add('hide');
+      setTimeout(() => {
+        document.getElementById('mainContent').style.display = 'none';
+        document.getElementById('page2Content').classList.add('active');
+        startHearts();
+        startStars2();
+        clearInterval(shooting1);
+      }, 700);
+    };
+
+    // Trang 2: Tim nhỏ bay lên
+    function startHearts() {
+      const heartsBg = document.getElementById('heartsBg2');
+      let heartInterval = setInterval(() => {
+        if (!document.getElementById('page2Content').classList.contains('active')) {
+          clearInterval(heartInterval);
+          return;
+        }
+        const heart = document.createElement('div');
+        heart.className = 'heart';
+        heart.textContent = "❤";
+        heart.style.left = (Math.random()*90+2) + 'vw';
+        heart.style.bottom = '-40px';
+        heart.style.fontSize = (Math.random()*1.2+1) + 'rem';
+        heartsBg.appendChild(heart);
+        setTimeout(() => heart.remove(), 3000);
+      }, 160);
+    }
+    // Trang 2: Sao lấp lánh tiếp tục
+    function startStars2() {
+      const starsContainer2 = document.getElementById('effectBg2');
+      for (let i = 0; i < 60; i++) {
+        const star = document.createElement('div');
+        star.className = 'star';
+        const size = Math.random() * 2.5 + 1;
+        star.style.top = Math.random() * 100 + 'vh';
+        star.style.left = Math.random() * 100 + 'vw';
+        star.style.opacity = Math.random() * 0.7 + 0.3;
+        star.style.width = star.style.height = size + 'px';
+        star.style.animationDelay = (Math.random() * 2) + 's';
+        starsContainer2.appendChild(star);
+      }
+      function createShootingStar2() {
+        const shootingStar = document.createElement('div');
+        shootingStar.className = 'shooting-star';
+        shootingStar.style.top = Math.random() * 70 + 5 + 'vh';
+        shootingStar.style.left = Math.random() * 90 + 'vw';
+        shootingStar.style.transform = `rotate(${-16 - Math.random()*8}deg)`;
+        shootingStar.style.opacity = Math.random() * 0.4 + 0.7;
+        document.body.appendChild(shootingStar);
+        setTimeout(() => shootingStar.remove(), 1300);
+      }
+      setInterval(() => {
+        for (let i = 0; i < Math.floor(Math.random()*2)+1; i++) {
+          if (Math.random() > 0.25) createShootingStar2();
+        }
+      }, 600);
+    }
+  </script>
+</body>
+</html>
